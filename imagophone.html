@@ -135,6 +135,7 @@
   .mb[aria-expanded="true"], .mb:hover { background:var(--hover); }
   .menu { position:absolute; top:100%; left:0; z-index:20; min-width:14em; display:flex; flex-direction:column; padding:4px; background:var(--panel); border:1px solid var(--rule); box-shadow:0 6px 18px rgba(0,0,0,.45); }
   .menu[hidden] { display:none; }
+  .menu .msep { border-top:1px solid var(--rule); margin:4px 2px; }   /* a rule between kinds of thing in a menu */
   .menu button { text-align:left; background:none; background-image:none; border:0; padding:.3rem .8rem .3rem .4rem; color:var(--ink); white-space:nowrap; }
   .menu button:hover, .menu button:focus { background:var(--hover); }
   .menu button::before { content:''; display:inline-block; width:.3em; height:.6em; margin:0 .45em .05em .15em; border:solid transparent; border-width:0 2px 2px 0; transform:rotate(45deg); }   /* a mark drawn, not a glyph a font may lack */
@@ -159,7 +160,7 @@
     <span class="mw"><button type="button" class="mb" id="mbFile" aria-haspopup="menu" aria-expanded="false" aria-controls="mFile">File</button><div class="menu" role="menu" id="mFile" aria-labelledby="mbFile" hidden><button type="button" role="menuitem" data-do="pictures">Pictures</button><button type="button" role="menuitem" data-do="open">Open Picture…</button><button type="button" role="menuitemradio" data-do="dancers">Villa Arnaz</button><button type="button" role="menuitemradio" data-do="wheel">Colour Chart</button><button type="button" role="menuitem" data-do="save">Save 9 Seconds as WAV</button><button type="button" role="menuitemradio" data-do="cam">World-Cam</button><button type="button" role="menuitem" data-do="movie">Open Movie…</button></div></span>
     <span class="mw"><button type="button" class="mb" id="mbListen" aria-haspopup="menu" aria-expanded="false" aria-controls="mListen">Listen</button><div class="menu" role="menu" id="mListen" aria-labelledby="mbListen" hidden><button type="button" role="menuitem" data-do="play">Play</button><button type="button" role="menuitemcheckbox" data-do="hold">Hold</button><button type="button" role="menuitemcheckbox" data-do="voice">Voice</button><button type="button" role="menuitem" data-do="where">Say Where</button></div></span>
     <span class="mw"><button type="button" class="mb" id="mbView" aria-haspopup="menu" aria-expanded="false" aria-controls="mView">View</button><div class="menu" role="menu" id="mView" aria-labelledby="mbView" hidden><button type="button" role="menuitemradio" data-do="day">Day</button><button type="button" role="menuitemradio" data-do="dusk">Dusk</button><button type="button" role="menuitemradio" data-do="night">Night</button><button type="button" role="menuitemcheckbox" data-do="views">Views</button><button type="button" role="menuitemcheckbox" data-do="dots">Four Dots</button><button type="button" role="menuitem" data-do="corners">Four Corners</button></div></span>
-    <span class="mw"><button type="button" class="mb" id="mbHelp" aria-haspopup="menu" aria-expanded="false" aria-controls="mHelp">Help</button><div class="menu" role="menu" id="mHelp" aria-labelledby="mbHelp" hidden><button type="button" role="menuitem" data-do="about">What This Is</button><button type="button" role="menuitem" data-do="keys">The Keys</button></div></span>
+    <span class="mw"><button type="button" class="mb" id="mbHelp" aria-haspopup="menu" aria-expanded="false" aria-controls="mHelp">Help</button><div class="menu" role="menu" id="mHelp" aria-labelledby="mbHelp" hidden><button type="button" role="menuitem" data-do="about">What This Is</button><button type="button" role="menuitem" data-do="keys">The Keys</button><div class="msep" role="separator"></div><button type="button" role="menuitem" data-do="clear">Clear Settings</button></div></span>
   </nav>
   <span class="right">
     <span class="grp" id="ladder" role="group" aria-label="Lamp"><button type="button" data-rung="day">Day</button><button type="button" data-rung="dusk">Dusk</button><button type="button" data-rung="night">Night</button></span>
@@ -171,13 +172,14 @@
   <span class="nest" role="group" aria-label="Voice"><button id="voiceBtn" title="Speak each status" aria-pressed="false" aria-label="Voice: speak each new status aloud, for use without a screen reader">Voice</button><button id="whereBtn" title="Where things are, in words" aria-label="Say Where: the brightest light, and each marker, in words">Say Where</button></span>
   <span class="grp sliders" role="group" aria-label="Sweep and sound">
     <span class="ctl2"><span class="top"><label for="speed">Sweep Speed: <span class="val" id="speedV" aria-hidden="true">3.00 Hz</span></label><span class="nudge"><button type="button" data-n="speed" data-d="-1" aria-label="Sweep Speed, a step less" tabindex="-1">−</button><button type="button" data-n="speed" data-d="1" aria-label="Sweep Speed, a step more" tabindex="-1">+</button></span></span><input type="range" id="speed" min="0.5" max="20" step="0.01" value="3"><span class="ticks" id="speedTicks" aria-hidden="true"></span></span>
-    <span class="ctl2"><span class="top"><label for="vol">Volume: <span class="val" id="volV" aria-hidden="true">0.30</span></label><span class="nudge"><button type="button" data-n="vol" data-d="-1" aria-label="Volume, a step less" tabindex="-1">−</button><button type="button" data-n="vol" data-d="1" aria-label="Volume, a step more" tabindex="-1">+</button></span></span><input type="range" id="vol" min="0" max="1" step="0.01" value="0.30"></span>
+    <span class="ctl2"><span class="top"><label for="vol">Volume: <span class="val" id="volV" aria-hidden="true">0.30</span></label><span class="nudge"><button type="button" data-n="vol" data-d="-1" aria-label="Volume, a step less" tabindex="-1">−</button><button type="button" data-n="vol" data-d="1" aria-label="Volume, a step more" tabindex="-1">+</button></span></span><input type="range" id="vol" min="0" max="1" step="0.01" value="0.28"></span>
     <span class="ctl2"><span class="top"><label for="treble">Treble: <span class="val" id="trebleV" aria-hidden="true">0 dB</span></label><span class="nudge"><button type="button" data-n="treble" data-d="-1" aria-label="Treble, a step less" tabindex="-1">−</button><button type="button" data-n="treble" data-d="1" aria-label="Treble, a step more" tabindex="-1">+</button></span></span><input type="range" id="treble" min="-24" max="24" step="1" value="0"></span>
     <span class="ctl2"><span class="top"><label for="bass">Bass: <span class="val" id="bassV" aria-hidden="true">0 dB</span></label><span class="nudge"><button type="button" data-n="bass" data-d="-1" aria-label="Bass, a step less" tabindex="-1">−</button><button type="button" data-n="bass" data-d="1" aria-label="Bass, a step more" tabindex="-1">+</button></span></span><input type="range" id="bass" min="-16" max="16" step="1" value="0"></span>
   </span>
   <button class="handle" type="button" data-shut="sound" aria-label="Fold the sound bar, or bring it back">&#x25BE;</button>
 </section>
 <section class="bar" id="marks" aria-label="Markers">
+  <button id="markersBtn" type="button" aria-pressed="false" aria-label="Markers: tones you place yourself, shown and sounding, or put away">Markers</button>
   <span class="grp"><button id="addBtn"><span aria-hidden="true">+</span> Add Marker</button><button id="delBtn"><span aria-hidden="true">−</span> Remove Marker</button></span>
   <span class="ctl"><label for="mkColor">Marker Colour</label><select id="mkColor">
     <option value="-1">Off</option><option value="0">Red</option><option value="60">Yellow</option><option value="120">Green</option><option value="180">Cyan</option><option value="240">Blue</option><option value="300">Magenta</option></select></span>
@@ -225,10 +227,10 @@
     <section id="about" aria-labelledby="aboutH">
     <h2 id="aboutH" tabindex="-1">What This Is</h2>
     <div class="sp"><span class="glyph" aria-hidden="true">◔♪</span><p>Imagophone turns a picture into sound, so that a scene can be heard. A beam turns round you like a radar's sweep, and what it points at sings.</p></div>
-    <div class="sp"><span class="glyph" aria-hidden="true">▥⇄</span><p>It opens on the Colour Chart, soft and true; beside it wait Villa Arnaz and nine more pictures, each painted by one of this house's machines. The beam reads a picture a column at a time. Turning from nine o'clock through straight ahead to three, it crosses the picture from left to right; behind you it crosses back, the picture mirrored. Each column sings from its foot, low, to its head, high. Brightness is loudness. Colour is a soft shimmer beside each tone, and grey is plain. Pictures want a slow sweep: at half a turn a second, each pass takes a second.</p></div>
+    <div class="sp"><span class="glyph" aria-hidden="true">▥⇄</span><p>It opens on the Colour Chart, soft and true; beside it wait Villa Arnaz and nine more pictures, each painted by one of this house's machines. The beam reads a picture a column at a time. Turning from nine o'clock through straight ahead to three, it crosses the picture from left to right; behind you it crosses back, the picture mirrored. Each column sings from its foot, low, to its head, high. Brightness is loudness. Colour is a soft shimmer beside each tone, and grey is plain. The page opens at 18.96 turns a second, where a picture's passes run together like a fan's blades and the whole picture drifts slowly through the sound; slow the sweep to hear it read out a pass at a time: at half a turn a second, each pass takes a second.</p></div>
     <div class="sp"><span class="glyph" aria-hidden="true">◫⊚</span><p>The Front-On View shows the derivation: the picture as the ear is given it, heard back from the sound alone, dimmed, with the line being read. The Top-Down View lies on its cupola, the same derivation turned inside out through a circle. Below them the Derivation pane draws it again as it plays, across and back, so that a sighted helper sees at once what the ear is given; and the Spectrogram shows the whole sound, as any spectrogram would. Picture Ground is the picture's presence, to eye and ear alike: it sets how bright the derivation lies under the views, and how loud the picture sings. The markers keep their own loudness.</p></div>
     <div class="sp"><span class="glyph" aria-hidden="true">⊞</span><p>Open Picture, or drop one onto the views, to hear your own; the [+] picon does the same. The Colour Chart is every hue across, full colour above and fading to grey below: begin there to learn the colours. World-Cam is the camera, and Open Movie a film from your disk (with its own Rewind, Stop Film and +5 s beneath a small picture of it), read as a picture that changes: the same reading, the same colour, with a live cupola under the Top-Down View, the sound heard back in the Derivation, and its loudness evened gently from moment to moment. Where the browser has WebGL2, the graphics card makes each frame ready, and the Status says how long it takes. Sweep Speed runs up to twenty turns a second; somewhere past ten a picture begins to scintillate, and it plays its columns as a repeating phrase, a melody of its own, the same on every machine. At the marked speeds a whole number of slices makes a turn and the picture stands still in the ear; a hundredth to either side, it opens slowly, and can be seen whole in the Derivation. Under Source, the Colour Chart, Villa Arnaz, nine more pictures and every picture you have opened stand as little pictures, each with its title beneath: play across them, and hear how each differs. The small red cut at the upper right of one of yours deletes it, after asking.</p></div>
-    <div class="sp"><span class="glyph" aria-hidden="true">△○</span><p>Markers are tones you place yourself, each shape with its own sound, from the buzzy triangle to the pure circle. A marker goes the other way about: the nearer it is, the higher and louder it sounds. Over a picture, the markers' pings are timed by the sound itself, the same on every machine and every screen.</p></div>
+    <div class="sp"><span class="glyph" aria-hidden="true">△○</span><p>Markers are tones you place yourself, and they wait put away until the Markers button, at the head of its row, shows and sounds them. Each shape has its own sound, from the buzzy triangle to the pure circle. A marker goes the other way about: the nearer it is, the higher and louder it sounds. Over a picture, the markers' pings are timed by the sound itself, the same on every machine and every screen.</p></div>
     <div class="sp"><span class="glyph" aria-hidden="true">▶︎</span><p>To begin, press Play. It starts soft, a limiter guards the peaks, and the volume is yours; The page's own tone has the treble well down and the bass up, which is kind to the ear; Treble and Bass move it either way from there. Beside each number, the small less and more step it finely.</p></div>
     <div class="sp"><span class="glyph" aria-hidden="true">∿</span><p>Field is the picture's own sound; Presence belonged to an older way of reading the camera, and rests. Hold is a cycling stop: the beam stands where it is, and what it points at sounds on; Stop silences it all. Scan Only hushes the markers and Presence, so that the picture alone is heard.</p></div>
     <div class="sp"><span class="glyph" aria-hidden="true">◎</span><p>Say Where tells you in words where the brightest light and each marker are. Voice speaks each new status aloud, for use without a screen reader; Speaker chooses one of Ecouter's voices or the browser's own, and Speech Speed how fast it talks. While the voice speaks, the picture steps back.</p></div>
@@ -2088,10 +2090,15 @@ if (typeof module !== 'undefined') module.exports = SONO;
   const TONE = { treble: -32, bass: 16 };   // the page's own tone (User1, 7 xii 2026: "very low treble and very high bass could be default"): the sliders read 0 here, and move either way
   let AC=null, oscs=[], gains=[], panner=null, master=null, limiter=null, running=false;
   let marks=[], selIdx=0, hoverIdx=-1;
+  /* THE MARKERS BUTTON (7 xii 2026). Beside a picture the markers are a second voice over the first (User1: "now much less interesting than the
+     image/video, and interferes with it"). One button, leading their row, shows and sounds them, or puts them away to eye and ear alike. A
+     newcomer meets the picture alone. MK() is the markers as drawn, heard and spoken of: all of them, or none. They are kept either way.
+     Nothing else in the row, or anywhere, was changed for it. */
+  let markersOn=false; const NOMARKS=[]; const MK=()=>markersOn ? marks : NOMARKS;
   function makeMark(hue,shape,x,y){ return { x,y, hue, sat:1, luma:SONO.rgbToLuma.apply(null,hsv(hue,1,1)), shape, swell:0, scale:1, osc:null, gain:null, pan:null }; }
   function ensureMarkAudio(m){ if(!AC||m.osc) return; m.osc=AC.createOscillator(); m.osc.type='sine'; m.gain=AC.createGain(); m.gain.gain.value=0; try{ m.pan=AC.createStereoPanner(); }catch(e){ m.pan=null; } m.osc.connect(m.gain).connect(m.pan||limiter); if(m.pan) m.pan.connect(limiter); m.osc.start(); applyWave(m); }
   function removeMark(i){ const m=marks[i]; if(!m) return; try{ if(m.osc){ m.osc.stop(); m.osc.disconnect(); } m.gain&&m.gain.disconnect(); m.pan&&m.pan.disconnect(); }catch(e){} marks.splice(i,1); if(selIdx>=marks.length) selIdx=Math.max(0,marks.length-1); }
-  function addMark(x,y){ const c=+$('mkColor').value, hue=c>=0?c:240; const m=makeMark(hue,$('mkShape').value||'circle',x,y); ensureMarkAudio(m); marks.push(m); selIdx=marks.length-1; return m; }
+  function addMark(x,y){ const c=+$('mkColor').value, hue=c>=0?c:240; const m=makeMark(hue,$('mkShape').value||'circle',x,y); ensureMarkAudio(m); marks.push(m); selIdx=marks.length-1; if (!markersOn) setMarkers(true, true); return m; }
   let objOsc=null, objGain=null, objPanner=null;
   let analyser=null, freqData=null;
   let N=16, angle=0, showScope=true, frozen=false, presence=true, fieldOn=true;
@@ -2121,7 +2128,10 @@ if (typeof module !== 'undefined') module.exports = SONO;
   const DR = 160;                                  // the derivation's rows, even in pitch
   const dctx = $('deriv').getContext('2d'); let liveRows = null;
   let pic = null, dancers = null, picKind = 'radial', scanSend = () => {}, scanNode = null, engAngle = null, engT = 0, ground = 0.34;
-  const speeds = { radial: 4.4, picture: 0.5 };      // each kind of source keeps its own Sweep Speed
+  // each kind of source keeps its own Sweep Speed. A picture opens at 18.96 (User1, 7 xii 2026: at the lowest speed a newcomer met "a toy-doing-nothing"; near 18.75 "the
+  // mechanical sounds converge, like a fan, into continuity", and at 18.96 "small, similar images appear" in the Derivation and "the magic happens"). 18.75 itself is five
+  // slices to the turn: there the beam reads the same five columns for ever; a fifth of a turn a second above it, the reading creeps, and the whole picture passes through.
+  const speeds = { radial: 4.4, picture: 18.96 };
   function squareOf(img) { const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height, s = Math.min(w, h), c = document.createElement('canvas'); c.width = c.height = PS;
     c.getContext('2d', { willReadFrequently: true }).drawImage(img, (w - s) / 2, (h - s) / 2, s, s, 0, 0, PS, PS); return c; }
   function cupolaOf(src, S) {                       // User1's recipe: in the upper half of a square, mirrored below, turned inside out through a circle, the edges clamped
@@ -2176,7 +2186,7 @@ if (typeof module !== 'undefined') module.exports = SONO;
   /* THE MARKERS ON THE AUDIO CLOCK (7 xii 2026): for a picture, the markers' pings are sung by the scan itself, sample by sample, so that
      they keep its time on every machine and every screen; the page's own marker voices stay silent then. Scan Only hushes them all. */
   let scanOnly = false;
-  function marksMsg(){ const p = PRESETS[preset]; return { marks: marks.map(m => ({ b: Math.atan2(-(m.y-cy), m.x-cx)*180/Math.PI, near: 1-Math.min(1, Math.hypot(m.x-cx, m.y-cy)/R), hue: m.hue, sides: SIDES[m.shape]||0 })), fmin: p.fmin, fmax: p.fmax, mon: source === 'picture' && !scanOnly }; }
+  function marksMsg(){ const p = PRESETS[preset]; return { marks: MK().map(m => ({ b: Math.atan2(-(m.y-cy), m.x-cx)*180/Math.PI, near: 1-Math.min(1, Math.hypot(m.x-cx, m.y-cy)/R), hue: m.hue, sides: SIDES[m.shape]||0 })), fmin: p.fmin, fmax: p.fmax, mon: source === 'picture' && !scanOnly && markersOn }; }
   function sendMarks(){ scanSend(marksMsg()); }
   /* SOUND SPECIFICS (User1, 7 xii 2026: "some statistical small multiple graphs ... to typify the sound"). Four, from the picture as the scan
      will sing it: how its sound is shared among the pitches; its colours, by how much each will shimmer; its loudness from the left edge to
@@ -2205,7 +2215,17 @@ if (typeof module !== 'undefined') module.exports = SONO;
     x = cs[3].getContext('2d'); let lo = 1, hi2 = 0; const ys = []; for (let k = 0; k < NC; k++) { const v = pn[k] ? pc[k] / pn[k] : 0.5; ys.push(v); lo = Math.min(lo, v); hi2 = Math.max(hi2, v); }
     for (let k = 0; k < NC; k++) { const y = H - 4 - (ys[k] - lo) / Math.max(1e-6, hi2 - lo) * (H - 8);   /* drawn over its own range, so that its line shows; the words give the range */ x.fillStyle = 'hsl(180 70% 45%)'; x.fillRect(k * (W / NC), y - 1.5, W / NC - 1, 3); }
     cs[3].setAttribute('aria-label', 'Pitch from left to right: it moves over ' + Math.round((hi2 - lo) * 12 * Math.log2(e.FMAX / e.FMIN)) + ' semitones.'); }
-  function usePic(p) { pic = p; scanSend(picMsg(p)); return setSource('picture'); }
+  /* WHERE ONE WAS (User1, 7 xii 2026: "Where user was last, and had left things, that is the first thing to remember. We will not say to Dr.
+     Crusher, your memory is wrong."). The source is noted whenever it changes: the Colour Chart, Villa Arnaz, one of the nine, one of your
+     own, the camera, or a film with its name and where it stood. On opening, the page goes back there if it can: any picture, at once. A film
+     or the camera it may not reopen by itself (a page cannot reach into your disk or switch on a camera unasked), so it says so, and when
+     that same film is opened again it returns to the very frame. Play is always yours to press. */
+  var booting = true, lastFilm = null;
+  function lastWas(){ if (pic === camPic) return movieURL ? { kind: 'film', name: camPic.name } : { kind: 'cam' };
+    if (pic && pic.mine) return { kind: 'mine', name: pic.name }; if (pic && pic.builtin) return { kind: 'builtin', name: pic.builtin };
+    return { kind: pic === chart ? 'chart' : 'dancers' }; }
+  function filmNote(){ if (movieURL && pic === camPic && vid.readyState >= 1) lastFilm = { name: camPic.name, at: Math.round((vid.currentTime || 0) * 100) / 100 }; return lastFilm; }
+  function usePic(p) { pic = p; scanSend(picMsg(p)); const note = setSource('picture'); if (!booting) saveSettings(); return note; }
   function loadDancers(boot) {
     if (dancers) { const note = usePic(dancers); setStatus('Villa Arnaz: the beam reads its dancers across and back, their feet low, their heads high.' + note); return; }
     const img = new Image();
@@ -2252,7 +2272,7 @@ if (typeof module !== 'undefined') module.exports = SONO;
     document.querySelectorAll('.builtinBtn').forEach(b => { const on = !!(kind === 'picture' && pic && pic.builtin === b.dataset.name); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
     // a true yes or no for each remembered picon: classList.toggle() given nothing flips the class instead of setting it
     document.querySelectorAll('.recentBtn').forEach(b => { const on = !!(kind === 'picture' && pic && pic.mine && pic.name === b.dataset.name); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-    $('derivPane').hidden = kind !== 'picture'; if (kind !== 'picture') dctx.clearRect(0, 0, DW, DR); else if (pic.live) dctx.clearRect(0, 0, DW, DR); else if (!running) asIfPaused();   // while playing, the new picture scrolls in after the old; the camera has no past to pretend
+    $('derivPane').hidden = kind !== 'picture'; if (kind !== 'picture') dctx.clearRect(0, 0, DW, DR); else if (pic.live && !stands()) dctx.clearRect(0, 0, DW, DR); else if (!running) asIfPaused();   // while playing, the new picture scrolls in after the old; the camera has no past to pretend
     underlay(); drawSpecifics(); if (!running) idleScope(); saveSettings(); return note; }
   function setupScan() {                            // after the AudioContext is made: the audio thread's scan, or the fallback
     const all = () => scanSend(Object.assign(picMsg(pic), { speed: +$('speed').value, held: frozen, on: source === 'picture' && fieldOn, angle, level: +$('ground').value / 100 }, marksMsg()));
@@ -2275,7 +2295,11 @@ if (typeof module !== 'undefined') module.exports = SONO;
     const b0 = A * ((A + 1) - lo * (A - 1) * c + r), b1 = lo * 2 * A * ((A - 1) - lo * (A + 1) * c), b2 = A * ((A + 1) - lo * (A - 1) * c - r), a0 = (A + 1) + lo * (A - 1) * c + r, a1 = -lo * 2 * ((A - 1) + lo * (A + 1) * c), a2 = (A + 1) + lo * (A - 1) * c - r;
     const w = 2 * Math.PI * f / sr, c1 = Math.cos(w), s1 = Math.sin(w), c2 = Math.cos(2 * w), s2 = Math.sin(2 * w);
     return Math.hypot(b0 + b1 * c1 + b2 * c2, b1 * s1 + b2 * s2) / Math.hypot(a0 + a1 * c1 + a2 * c2, a1 * s1 + a2 * s2); }
-  function asIfPaused() { if (!pic || pic.live) return; const tok = ++pausedTok;
+  /* A WAITING FILM'S FRAME, HEARD AHEAD (7 xii 2026). A film now stands at a frame until Play; that frame is a still picture for as long as it
+     stands, so the Derivation and Spectrogram are composed from it as they are for any picture (User1: "that first frame could be played into
+     the Derivation as a stand in"). The camera is never still, and has no such moment. */
+  function stands() { return !!(pic && pic.live && movieURL && vid.paused && !running); }
+  function asIfPaused() { if (!pic || (pic.live && !stands())) return; const tok = ++pausedTok;
     setTimeout(() => { if (tok !== pausedTok || running || source !== 'picture' || !pic) return;
       const sr = AC ? AC.sampleRate : 48000, e = new ImagoScan(sr), cols = []; e.message(picMsg(pic));
       e.message(Object.assign({ speed: +$('speed').value, level: +$('ground').value / 100, on: fieldOn }, marksMsg())); e.post = m => { if (m.cols) cols.push(m.cols); };
@@ -2465,8 +2489,15 @@ if (typeof module !== 'undefined') module.exports = SONO;
     } catch(e){ setStatus('No camera could be used ('+e.name+'); the source is as it was.'); }
   }
   function stopCam(){ const was = movieURL ? 'The film' : 'The camera'; liveOff(); const back = CAM.prev && CAM.prev !== camPic ? CAM.prev : null; if (back) { const note=usePic(back); setStatus(was+' is off: '+back.name+' again.'+note); } else loadChart(false); }
-  async function openMovie(f) { try { if (pic !== camPic) CAM.prev = pic; liveOff(); movieURL = URL.createObjectURL(f); vid.loop = true; vid.muted = true; vid.src = movieURL; await vid.play();
-      camPic.name = f.name.replace(/\.[^.]+$/, '').trim(); CAM.n = 0; camUpdate(); const note = usePic(camPic); setStatus('Your film, ' + camPic.name + ': read as a picture that changes, across and back; it runs round and round, its own sound unheard.' + note); if (!running) $('big').focus({ preventScroll:true }); }
+  async function openMovie(f) { try { if (pic !== camPic) CAM.prev = pic; liveOff(); movieURL = URL.createObjectURL(f); vid.loop = true; vid.muted = true; vid.src = movieURL;
+      // A FILM WAITS (User1, 7 xii 2026: movies "should not autoplay, but only in sync with their phonation"). It is loaded to a frame and stands there; it runs when the sound runs.
+      const until = ev => new Promise((ok, no) => { const y = () => { vid.removeEventListener('error', n); ok(); }, n = () => { vid.removeEventListener(ev, y); no(vid.error || new Error('film')); }; vid.addEventListener(ev, y, { once:true }); vid.addEventListener('error', n, { once:true }); });
+      const ready = until('loadeddata'); vid.load(); await ready;
+      const name = f.name.replace(/\.[^.]+$/, '').trim(); let back = '';
+      if (lastFilm && lastFilm.name === name && lastFilm.at > 0.2 && lastFilm.at < (vid.duration || 0) - 0.2) { const sought = until('seeked'); vid.currentTime = lastFilm.at; await sought; const t = Math.floor(lastFilm.at); back = ' It is back at ' + Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0') + ', where you left it.'; }
+      if (running) await vid.play();
+      camPic.name = name; CAM.n = 0; camUpdate(); const note = usePic(camPic); filmShow();
+      setStatus('Your film, ' + camPic.name + ': read as a picture that changes, across and back; its own sound unheard.' + back + (running ? '' : ' It waits at this frame, and runs when you press Play.') + note); if (!running) $('big').focus({ preventScroll:true }); }
     catch (e) { liveOff(); setStatus('That file could not be played as a film here (' + (e.name || 'unknown') + ').'); } }
   setInterval(() => { if (!running && live() && pic === camPic && source === 'picture') { if (camUpdate()) idleScope(); } }, 200);   // at rest, the views still follow the camera
 
@@ -2518,7 +2549,7 @@ if (typeof module !== 'undefined') module.exports = SONO;
         m.osc.frequency.setTargetAtTime(SONO.freqForRing(near*(N-1), N, p.fmin, p.fmax), now, 0.03); // closer = higher
         m.osc.detune.setTargetAtTime(SONO.bendForHue(m.hue), now, 0.05);
         if (m.pan) m.pan.pan.setTargetAtTime(SONO.panForAngle(bearing), now, 0.03);
-        m.gain.gain.setTargetAtTime((scanOnly || (source==='picture' && scanNode)) ? 0 : m.swell*0.5*(0.45+1.1*near), now, 0.02);   // closer = louder; silent here when the scan sings the markers, or Scan Only
+        m.gain.gain.setTargetAtTime((scanOnly || !markersOn || (source==='picture' && scanNode)) ? 0 : m.swell*0.5*(0.45+1.1*near), now, 0.02);   // closer = louder; silent here when the scan sings the markers, or Scan Only
       }
     }
     // object presence (beta): the image's luminous mass sings its own WOB, deepening as it nears
@@ -2537,10 +2568,10 @@ if (typeof module !== 'undefined') module.exports = SONO;
   }
 
   function applyMarker(rows) {
-    if (!marks.length) return; const a=angle*Math.PI/180;
+    if (!MK().length) return; const a=angle*Math.PI/180;
     for (let i=0;i<rows.length;i++){
       const rad=((i+0.5)/rows.length)*R, x=cx+rad*Math.cos(a), y=cy-rad*Math.sin(a);
-      for (const m of marks){ if (Math.abs(x-m.x)<=17 && Math.abs(y-m.y)<=17){ rows[i]={ luma:m.luma, hue:m.hue, sat:m.sat }; break; } }
+      for (const m of MK()){ if (Math.abs(x-m.x)<=17 && Math.abs(y-m.y)<=17){ rows[i]={ luma:m.luma, hue:m.hue, sat:m.sat }; break; } }
     }
   }
   function drawScope(rows, pan, edge) {
@@ -2569,7 +2600,7 @@ if (typeof module !== 'undefined') module.exports = SONO;
     // the draggable marker square (34px) — no white border (it would bleed white to the sweep);
     // it glows in its own colour when it sounds: see me hear me.
     // audioshadow — each object occludes the endless wedge beyond it; we are the only light
-    marks.forEach(m=>{
+    MK().forEach(m=>{
       const dx=m.x-cx, dy=m.y-cy, d=Math.hypot(dx,dy)||1, hs=(17+3*(m.swell||0))*(m.scale||1);
       const bearing=Math.atan2(dy,dx), half=Math.atan2(hs,d), aL=bearing-half, aR=bearing+half;
       sctx.fillStyle='rgba(120,130,165,0.05)';
@@ -2581,7 +2612,7 @@ if (typeof module !== 'undefined') module.exports = SONO;
       sctx.beginPath(); sctx.moveTo(cx,cy); sctx.lineTo(cx+Math.cos(aL)*R, cy+Math.sin(aL)*R);
       sctx.moveTo(cx,cy); sctx.lineTo(cx+Math.cos(aR)*R, cy+Math.sin(aR)*R); sctx.stroke();
     });
-    marks.forEach((m,mi)=>{
+    MK().forEach((m,mi)=>{
       const sw=m.swell||0, hs=(17+3*sw)*(m.scale||1);
       sctx.fillStyle='hsl('+m.hue+' '+Math.round(m.sat*90)+'% '+(44+20*sw).toFixed(0)+'%)';
       sctx.lineWidth=(mi===selIdx)?2:1; sctx.strokeStyle=(mi===selIdx)?'#fff':'#000';
@@ -2621,7 +2652,7 @@ if (typeof module !== 'undefined') module.exports = SONO;
     fctx.globalAlpha=front?0.8:0.35; fctx.strokeStyle='#55FFFF'; fctx.lineWidth=1.5; fctx.setLineDash(front?[]:[4,4]); fctx.beginPath(); fctx.moveTo(x,0); fctx.lineTo(x,FH); fctx.stroke(); fctx.setLineDash([]);
     for (let i=0;i<rows.length;i++){ const s=rows[i], y=FH-(i+0.5)/rows.length*FH; fctx.globalAlpha=0.25+0.7*s.luma; fctx.fillStyle='hsl('+s.hue+' '+Math.round(s.sat*80)+'% '+Math.round(28+s.luma*55)+'%)'; fctx.beginPath(); fctx.arc(x,y,3+s.luma*4,0,7); fctx.fill(); }
     fctx.globalAlpha=1;
-    marks.forEach((m,mi)=>{ const p=fpPos(m); if(!p) return; const sw=m.swell||0, sz=(22+sw*10)*(m.scale||1);
+    MK().forEach((m,mi)=>{ const p=fpPos(m); if(!p) return; const sw=m.swell||0, sz=(22+sw*10)*(m.scale||1);
       fctx.fillStyle='hsl('+m.hue+' '+Math.round(m.sat*90)+'% '+(44+20*sw).toFixed(0)+'%)'; drawShapeFP(p[0],p[1],sz,m.shape);
       if(mi===selIdx){ fctx.globalAlpha=0.9; fctx.lineWidth=1.5; fctx.strokeStyle='#fff'; drawShapeFP(p[0],p[1],sz+3,m.shape,true); fctx.globalAlpha=1; }
       if(sw>0.12){ fctx.globalAlpha=sw; fctx.lineWidth=2; fctx.strokeStyle='hsl('+m.hue+' 90% 70%)'; drawShapeFP(p[0],p[1],sz+6,m.shape,true); fctx.globalAlpha=1; } }); 
@@ -2642,7 +2673,7 @@ if (typeof module !== 'undefined') module.exports = SONO;
       fctx.globalAlpha=0.5; fctx.strokeStyle='#55FFFF'; fctx.beginPath(); fctx.moveTo(bx,horizon-6); fctx.lineTo(bx,FH-4); fctx.stroke(); fctx.globalAlpha=1;
     }
     fctx.strokeStyle='#1b2350'; fctx.beginPath(); fctx.moveTo(0,horizon); fctx.lineTo(FW,horizon); fctx.stroke();
-    marks.map((m,mi)=>({m,mi})).sort((A,B)=>Math.hypot(B.m.x-cx,B.m.y-cy)-Math.hypot(A.m.x-cx,A.m.y-cy)).forEach(({m,mi})=>{
+    MK().map((m,mi)=>({m,mi})).sort((A,B)=>Math.hypot(B.m.x-cx,B.m.y-cy)-Math.hypot(A.m.x-cx,A.m.y-cy)).forEach(({m,mi})=>{
       const b=Math.atan2(-(m.y-cy),m.x-cx)*180/Math.PI, maz=((b-90+540)%360)-180;
       if(Math.abs(maz)<=90){
         const rf=Math.min(1,Math.hypot(m.x-cx,m.y-cy)/R), pr=perspOf(rf), hov=m.scale||1;
@@ -2799,7 +2830,7 @@ if (typeof module !== 'undefined') module.exports = SONO;
     const sat=SONO.rgbToSat(r/n,g/n,bb/n), col = sat < 0.2 ? 'white' : colourName(SONO.rgbToHue(r/n,g/n,bb/n));
     return 'the brightest light, '+col+', '+whereWords(b,f); }
   function sayWhere(){ const parts=[]; const bw=brightestWords(); if(bw) parts.push(bw);
-    marks.slice().sort((A,B)=>Math.hypot(A.x-cx,A.y-cy)-Math.hypot(B.x-cx,B.y-cy)).forEach(m=>parts.push(markWords(m)));
+    MK().slice().sort((A,B)=>Math.hypot(A.x-cx,A.y-cy)-Math.hypot(B.x-cx,B.y-cy)).forEach(m=>parts.push(markWords(m)));
     const cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
     setStatus(parts.length ? parts.map(cap).join('. ')+'.' : 'Nothing to say yet.'); }
   function voiceToggle(){
@@ -2840,10 +2871,13 @@ if (typeof module !== 'undefined') module.exports = SONO;
   $('movieBtn').addEventListener('click', ()=>{ if (movieURL && pic===camPic) stopCam(); else $('movieFile').click(); });
   /* THE FILM'S TRANSPORT (User1, 7 xii 2026). The film is its own tape: Rewind, Stop Film or Play Film, and five seconds on. Stopped, its
      frame stands, and goes on sounding as a still picture does. The page's own Stop and Play carry the film with them. */
+  vid.addEventListener('seeked', () => { setTimeout(() => { if (stands()) { camUpdate(); asIfPaused(); } }, 500); });   // Rewind, or five seconds on, while it stands: the new frame is heard ahead in its turn
+  { let noted = 0; vid.addEventListener('timeupdate', () => { const now = performance.now(); if (movieURL && pic === camPic && now - noted > 2500) { noted = now; saveSettings(); } }); vid.addEventListener('pause', () => { if (movieURL && pic === camPic) saveSettings(); }); }
   function filmShow(){ const on = !vid.paused; $('mvPlay').textContent = on ? 'Stop Film' : 'Play Film'; $('mvPlay').setAttribute('aria-pressed', on ? 'true' : 'false'); }
   function filmGo(on){ if (!movieURL) return; if (on) { const p = vid.play(); if (p && p.catch) p.catch(() => {}); } else vid.pause(); setTimeout(filmShow, 60); }
   const noFilm = () => { if (movieURL) return false; setStatus('No film is open: Open Movie chooses one.'); return true; };
-  $('mvPlay').addEventListener('click', ()=>{ if (noFilm()) return; const on = vid.paused; filmGo(on); setStatus(on ? 'The film runs.' : 'The film is stopped: its frame stands, and sounds on.'); });
+  $('mvPlay').addEventListener('click', ()=>{ if (noFilm()) return; if (!running && vid.paused) { $('big').click(); return; }   // the film runs only with the sound: one press starts both
+    const on = vid.paused; filmGo(on); setStatus(on ? 'The film runs.' : 'The film is stopped: its frame stands, and sounds on.'); });
   $('mvBack').addEventListener('click', ()=>{ if (noFilm()) return; vid.currentTime = 0; setStatus('The film is at its start.'); });
   $('mvFwd').addEventListener('click', ()=>{ if (noFilm()) return; const d = vid.duration || 0; vid.currentTime = d ? (vid.currentTime + 5) % d : vid.currentTime + 5; setStatus('The film, five seconds on.'); });
   vid.addEventListener('play', filmShow); vid.addEventListener('pause', filmShow);
@@ -2885,13 +2919,13 @@ if (typeof module !== 'undefined') module.exports = SONO;
     if (e.ctrlKey || e.metaKey || e.altKey) return;            // no system chord is claimed
     const thumb = { ' ':'big', 'h':'pauseBtn', 'w':'whereBtn', 'v':'voiceBtn' }[e.key.toLowerCase()];   // the ear's thumbs, while the Top-Down View has the keys
     if (thumb) { e.preventDefault(); $(thumb).click(); return; }
-    let m=marks[selIdx]; const step=(e.shiftKey?0.01:0.04)*R; let said=null;
+    let m=markersOn ? marks[selIdx] : null; const step=(e.shiftKey?0.01:0.04)*R; let said=null;
     if (e.key==='ArrowUp' && m) m.y-=step; else if (e.key==='ArrowDown' && m) m.y+=step;
     else if (e.key==='ArrowLeft' && m) m.x-=step; else if (e.key==='ArrowRight' && m) m.x+=step;
     else if (e.key==='+' || e.key==='=' || e.key==='Insert') { m=addMark(cx, cy-R*0.30); syncPickers(); said='Added: '+markWords(m)+'.'; }
     else if ((e.key==='Delete' || e.key==='Backspace') && m) { removeMark(selIdx); syncPickers(); m=marks[selIdx]; said='Removed. '+(m?'Chosen now: '+markWords(m)+'.':'No markers left.'); }
-    else if ((e.key===']' || e.key==='PageDown') && marks.length) { selIdx=(selIdx+1)%marks.length; syncPickers(); m=marks[selIdx]; said='Chosen: '+markWords(m)+'.'; }
-    else if ((e.key==='[' || e.key==='PageUp') && marks.length) { selIdx=(selIdx-1+marks.length)%marks.length; syncPickers(); m=marks[selIdx]; said='Chosen: '+markWords(m)+'.'; }
+    else if ((e.key===']' || e.key==='PageDown') && markersOn && marks.length) { selIdx=(selIdx+1)%marks.length; syncPickers(); m=marks[selIdx]; said='Chosen: '+markWords(m)+'.'; }
+    else if ((e.key==='[' || e.key==='PageUp') && markersOn && marks.length) { selIdx=(selIdx-1+marks.length)%marks.length; syncPickers(); m=marks[selIdx]; said='Chosen: '+markWords(m)+'.'; }
     else return;
     e.preventDefault();
     if (m) { const dx=m.x-cx, dy=m.y-cy, d=Math.hypot(dx,dy)||1; if (d>R-4) { m.x=cx+dx/d*(R-4); m.y=cy+dy/d*(R-4); } }
@@ -2901,7 +2935,7 @@ if (typeof module !== 'undefined') module.exports = SONO;
 
   /* markers: click/drag to select & move; hover to breathe; double-click to place a new one */
   function toScope(e){ const r=scope.getBoundingClientRect(); return [ (e.clientX-r.left)*SW/r.width, (e.clientY-r.top)*SW/r.height ]; }
-  function hitMark(px,py){ for(let i=marks.length-1;i>=0;i--){ const m=marks[i], hs=(17+3*(m.swell||0))*(m.scale||1)+4; if(Math.abs(px-m.x)<=hs && Math.abs(py-m.y)<=hs) return i; } return -1; }
+  function hitMark(px,py){ if (!markersOn) return -1; for(let i=marks.length-1;i>=0;i--){ const m=marks[i], hs=(17+3*(m.swell||0))*(m.scale||1)+4; if(Math.abs(px-m.x)<=hs && Math.abs(py-m.y)<=hs) return i; } return -1; }
   function syncPickers(){ const m=marks[selIdx]; if(m){ $('mkColor').value=String(m.hue); $('mkShape').value=m.shape; } }
   let drag=false;
   scope.addEventListener('pointerdown', e=>{ const q=toScope(e), i=hitMark(q[0],q[1]); if(i>=0){ selIdx=i; syncPickers(); drag=true; try{scope.setPointerCapture(e.pointerId);}catch(_){} if(!running) idleScope(); } });
@@ -2923,10 +2957,10 @@ if (typeof module !== 'undefined') module.exports = SONO;
   let lastIns=0, fps=0, fpsN=0, fpsT=0;
   const beamWords = a => whereWords(a, 0.5).split(',')[0];
   function inspect(force){ const now=performance.now(); if (!force && now-lastIns<250) return; lastIns=now;
-    const m=marks[selIdx], p=PRESETS[preset], sp=+$('speed').value;
+    const m=markersOn ? marks[selIdx] : null, p=PRESETS[preset], sp=+$('speed').value;
     if (m) { const f=Math.min(1,Math.hypot(m.x-cx,m.y-cy)/R), b=Math.atan2(-(m.y-cy),m.x-cx)*180/Math.PI, name=titled(colourName(m.hue))+' '+titled(m.shape);
       $('insMark').textContent=name; $('insWhere').textContent=whereWords(b,f); $('insPitch').textContent=Math.round(SONO.freqForRing((1-f)*(N-1),N,p.fmin,p.fmax))+' Hz'; $('stTop').textContent=name+' chosen'; }
-    else { $('insMark').textContent='none'; $('insWhere').textContent=''; $('insPitch').textContent=''; $('stTop').textContent='no marker'; }
+    else { $('insMark').textContent=markersOn ? 'none' : 'put away'; $('insWhere').textContent=''; $('insPitch').textContent=''; $('stTop').textContent=markersOn ? 'no marker' : ''; }
     $('insBeam').textContent = !running ? 'still' : frozen ? 'held, '+beamWords(angle) : beamWords(angle);
     $('insSpeed').textContent = sp.toFixed(2)+' turns a second';
     const per = source==='picture' ? (AC ? AC.sampleRate : 48000)/512 : fps;   // a picture is read once each hop of the audio thread, not each frame
@@ -2936,7 +2970,7 @@ if (typeof module !== 'undefined') module.exports = SONO;
   /* ---- the frame (Bureau-Banana): the Light Ladder, the folding bars, the seams, the Openers ---- */
   const root=document.documentElement, LAST={ '--lw':290, '--rw':270 };
   const colW = v => parseInt(getComputedStyle(root).getPropertyValue(v),10)||0;
-  function keepFrame(){ try{ localStorage.setItem('imagophone.frame', JSON.stringify({ lw:colW('--lw'), rw:colW('--rw'), shut:['sound','marks'].filter(s=>root.classList.contains('shut-'+s)) })); }catch(e){} }
+  function keepFrame(){ if (clearing) return; try{ localStorage.setItem('imagophone.frame', JSON.stringify({ lw:colW('--lw'), rw:colW('--rw'), shut:['sound','marks'].filter(s=>root.classList.contains('shut-'+s)) })); }catch(e){} }
   function paintLadder(){ document.querySelectorAll('#ladder button').forEach(b=>{ const on=b.dataset.rung===document.body.className; b.classList.toggle('on',on); b.setAttribute('aria-pressed', on?'true':'false'); }); }
   document.querySelectorAll('#ladder button').forEach(b=>b.addEventListener('click', ()=>{ document.body.className=b.dataset.rung; try{ localStorage.setItem('imagophone.rung', b.dataset.rung); }catch(e){} paintLadder(); if (!running) idleScope(); inspect(true); setStatus('The lamp is '+b.textContent+'.'); }));
   document.querySelectorAll('.handle').forEach(h=>{ const show=()=>{ const shut=root.classList.contains('shut-'+h.dataset.shut); h.innerHTML=shut?'&#x25B8;':'&#x25BE;'; h.setAttribute('aria-expanded', shut?'false':'true'); };
@@ -2952,6 +2986,9 @@ if (typeof module !== 'undefined') module.exports = SONO;
   $('corners').addEventListener('click', ()=>{ if (document.fullscreenElement) document.exitFullscreen(); else if (root.requestFullscreen) root.requestFullscreen(); });
   function showAt(id){ const h=$(id); h.scrollIntoView({ block:'start' }); h.focus({ preventScroll:true }); }
   ['speed', 'vol', 'treble', 'bass', 'ground'].forEach(id => $(id).addEventListener('change', () => { if (!running && source === 'picture') asIfPaused(); }));
+  function setMarkers(on, quiet){ markersOn=!!on; press('markersBtn', markersOn); sendMarks(); inspect(true); if (!running) idleScope();
+    if (!quiet) { saveSettings(); setStatus(markersOn ? 'Markers shown and sounding' + (marks.length ? ': ' + marks.length + (marks.length === 1 ? ' marker.' : ' markers.') : '; none placed yet.') : 'Markers put away: the picture alone.'); } }
+  $('markersBtn').addEventListener('click', ()=>setMarkers(!markersOn));
   $('scanOnlyBtn').addEventListener('click', ()=>{ scanOnly=!scanOnly; press('scanOnlyBtn',scanOnly); saveSettings(); setStatus(scanOnly ? 'Scan Only: the picture alone; the markers and Presence are hushed.' : 'The markers sing again.'); });
   $('dancersBtn').addEventListener('click', ()=>loadDancers(false));
   $('wheelBtn').addEventListener('click', ()=>loadChart(false));
@@ -2992,7 +3029,14 @@ if (typeof module !== 'undefined') module.exports = SONO;
   function closeM(back){ if (!openMenu) return; const b=openMenu; openMenu=null; b.setAttribute('aria-expanded','false'); menuOf(b).hidden=true; if (back) b.focus(); }
   function act(d){ const click=id=>$(id).click(), rung=r=>document.querySelector('#ladder [data-rung="'+r+'"]').click();
     ({ open:()=>click('openBtn'), dancers:()=>click('dancersBtn'), wheel:()=>click('wheelBtn'), cam:()=>{ if (!(pic===camPic && stream)) click('camBtn'); }, movie:()=>$('movieFile').click(), play:()=>click('big'), hold:()=>click('pauseBtn'), voice:()=>click('voiceBtn'), where:()=>click('whereBtn'),
-       day:()=>rung('day'), dusk:()=>rung('dusk'), night:()=>rung('night'), views:()=>click('scopeBtn'), dots:()=>click('dots'), corners:()=>click('corners'), about:()=>showAt('aboutH'), save:()=>save9(), pictures:()=>{ if (root.classList.contains('cleared')) $('dots').click(); if (!colW('--lw')) { root.style.setProperty('--lw', LAST['--lw']+'px'); keepFrame(); } $('wheelBtn').focus(); setStatus('The pictures: choose one, or play across them.'); }, keys:()=>showAt('keysP') })[d](); }
+       day:()=>rung('day'), dusk:()=>rung('dusk'), night:()=>rung('night'), views:()=>click('scopeBtn'), dots:()=>click('dots'), corners:()=>click('corners'), about:()=>showAt('aboutH'), save:()=>save9(), pictures:()=>{ if (root.classList.contains('cleared')) $('dots').click(); if (!colW('--lw')) { root.style.setProperty('--lw', LAST['--lw']+'px'); keepFrame(); } $('wheelBtn').focus(); setStatus('The pictures: choose one, or play across them.'); }, keys:()=>showAt('keysP'), clear:()=>clearSettings() })[d](); }
+  /* CLEAR SETTINGS (User1, 7 xii 2026: at the foot of Help, under a rule; "That would, Help."). Asked first, by the browser's own plain question.
+     What goes: the sound's settings, the speeds, the markers, the lamp and the frame, so that the page opens as a newcomer finds it. What stays:
+     the pictures you have opened. Then the page is loaded again. */
+  var clearing=false;   // a var, so that the two savers above and below may ask it at any time, even before this line has run
+  function clearSettings(){ if (!window.confirm("Clear Imagophone's settings on this machine?\n\nThe sound, the speeds, the markers, the lamp and the frame go back to how a newcomer finds them. The pictures you have opened are kept.")) { setStatus('Nothing was cleared.'); return; }
+    clearing=true; try { localStorage.removeItem(LS); localStorage.removeItem('imagophone.frame'); localStorage.removeItem('imagophone.rung'); } catch(e) {}
+    location.reload(); }
   MB.forEach((b,i)=>{ const m=menuOf(b), next=k=>MB[(i+k+MB.length)%MB.length];
     b.addEventListener('click', ()=>{ if (openMenu===b) closeM(); else openM(b,'first'); });
     b.addEventListener('keydown', e=>{ if (e.key==='ArrowDown') { e.preventDefault(); openM(b,'first'); } else if (e.key==='ArrowUp') { e.preventDefault(); openM(b,'last'); }
@@ -3021,7 +3065,7 @@ if (typeof module !== 'undefined') module.exports = SONO;
   function fpFromXY(px,py){
     if (source==='picture' && pic) { const az=-SONO.clamp((px-FW/2)/(FW/2-6),-1,1)*90, rf=SONO.clamp(1-(py-6)/(FH-12),0,1), bearing=(az+90)*Math.PI/180, rad=rf*R; return [ cx+rad*Math.cos(bearing), cy-rad*Math.sin(bearing) ]; }
     const hz=FH*0.40, az=-SONO.clamp((px-FW/2)/(FW/2-6),-1,1)*90, pr=SONO.clamp((py-hz)/(FH-hz-6),0.14,1), rf=SONO.clamp(rfOfPersp(pr),0,1), bearing=(az+90)*Math.PI/180, rad=rf*R; return [ cx+rad*Math.cos(bearing), cy-rad*Math.sin(bearing) ]; }
-  function hitFP(px,py){ for(let i=marks.length-1;i>=0;i--){ const p=fpPos(marks[i]); if(p && Math.abs(px-p[0])<46 && Math.abs(py-p[1])<56) return i; } return -1; }
+  function hitFP(px,py){ if (!markersOn) return -1; for(let i=marks.length-1;i>=0;i--){ const p=fpPos(marks[i]); if(p && Math.abs(px-p[0])<46 && Math.abs(py-p[1])<56) return i; } return -1; }
   let fdrag=false;
   fpv.addEventListener('pointerdown', e=>{ const q=toFP(e), i=hitFP(q[0],q[1]); if(i>=0){ selIdx=i; syncPickers(); fdrag=true; try{fpv.setPointerCapture(e.pointerId);}catch(_){} if(!running) idleScope(); } });
   fpv.addEventListener('pointermove', e=>{ const q=toFP(e);
@@ -3033,18 +3077,18 @@ if (typeof module !== 'undefined') module.exports = SONO;
 
   /* boot: remembered settings, or your good defaults; Mrs. Nancy waits a few feet ahead */
   const LS='imagophone-v1';
-  function saveSettings(){ sendMarks(); try{ localStorage.setItem(LS, JSON.stringify({
+  function saveSettings(){ sendMarks(); if (clearing) return; try{ localStorage.setItem(LS, JSON.stringify({
     speed:$('speed').value, vol:$('vol').value, rings:$('rings').value, preset:$('preset').value,
-    mkShape:$('mkShape').value, speaker:speakerChosen ? $('speaker').value : undefined, speakerChosen:speakerChosen, vspeed:$('vspeed').value, source: (pic && pic===chart) ? 'chart' : 'dancers', speeds:speeds, groundPct:+$('ground').value, trebleRel:$('treble').value, bassRel:$('bass').value, showScope:showScope, presence:presence, fieldOn:fieldOn, scanOnly:scanOnly,
+    mkShape:$('mkShape').value, speaker:speakerChosen ? $('speaker').value : undefined, speakerChosen:speakerChosen, vspeed:$('vspeed').value, source: (pic && pic===chart) ? 'chart' : 'dancers', last: lastWas(), film: filmNote(), speeds:speeds, groundPct:+$('ground').value, trebleRel:$('treble').value, bassRel:$('bass').value, showScope:showScope, presence:presence, fieldOn:fieldOn, scanOnly:scanOnly, markersOn:markersOn,
     marks: marks.map(m=>({ nx:(m.x-cx)/R, ny:(m.y-cy)/R, hue:m.hue, shape:m.shape })) })); }catch(e){} }
-  const DEF={ speed:'4.4', vol:'0.63', rings:'13', preset:'0', mkColor:'240', mkShape:'circle', speaker:'rudolf', vspeed:'1', source:'chart', groundPct:100, showScope:true, presence:true, fieldOn:true };
+  const DEF={ speed:'4.4', vol:'0.28', rings:'13', preset:'0', mkColor:'240', mkShape:'circle', speaker:'rudolf', vspeed:'1', source:'chart', groundPct:100, showScope:true, presence:true, fieldOn:true };
   let cfg=DEF; try{ const s=JSON.parse(localStorage.getItem(LS)); if(s) cfg=Object.assign({},DEF,s); }catch(e){}
   $('vol').value=cfg.vol; $('volV').textContent=(+cfg.vol).toFixed(2);
   $('rings').value=cfg.rings; $('ringsV').textContent=cfg.rings; N=+cfg.rings;
   $('preset').value=cfg.preset; preset=+cfg.preset;
   speakerChosen=cfg.speakerChosen===true; $('speaker').value=speakerChosen ? cfg.speaker : DEF.speaker; if (!$('speaker').value) { $('speaker').value=DEF.speaker; speakerChosen=false; }
   $('vspeed').value=cfg.vspeed; $('vspeedV').textContent=(+$('vspeed').value).toFixed(2)+'×';
-  if (cfg.speeds) { speeds.radial=+cfg.speeds.radial||4.4; speeds.picture=+cfg.speeds.picture||0.5; } else speeds.radial=+cfg.speed||4.4;
+  if (cfg.speeds) { speeds.radial=+cfg.speeds.radial||4.4; speeds.picture=+cfg.speeds.picture||18.96; } else speeds.radial=+cfg.speed||4.4;
   for (const id of ['treble','bass']) { const v=cfg[id+'Rel']==null ? 0 : +cfg[id+'Rel'];   // (what was kept before today was in other terms, and is let go)
     $(id).value=v; $(id+'V').textContent=(v>0?'+':'')+v+' dB'; }
   { const gp = cfg.groundPct==null ? 100 : Math.max(1, Math.min(100, +cfg.groundPct)); $('ground').value=gp; $('groundV').textContent=gp+'%'; ground=0.34*gp/100; }
@@ -3055,8 +3099,11 @@ if (typeof module !== 'undefined') module.exports = SONO;
   $('mkShape').value=cfg.mkShape||'circle';
   marks=[];
   if(cfg.marks && cfg.marks.length){ cfg.marks.forEach(mm=>marks.push(makeMark(mm.hue, mm.shape, cx+mm.nx*R, cy+mm.ny*R))); }
-  else { marks.push(makeMark(240,'circle',cx,cy-R*0.38)); }   // Mrs. Nancy, a few feet ahead
+  // the one marker a newcomer is given stands at the far north of the Top-Down View, where it is lowest and softest, so that the picture is met first (User1, 7 xii 2026: "to minimize its effect")
+  else { marks.push(makeMark(240,'circle',cx,cy-(R-4))); }
   selIdx=0; syncPickers();
+  // a returning visitor's markers are as they left them; one who has never chosen, and every newcomer, meets them put away
+  setMarkers(cfg.markersOn===true, true);
   function hoverTick(){ let moving=false;
     for(let i=0;i<marks.length;i++){ const m=marks[i], tgt=(i===hoverIdx)?TUNE.hoverScale:1, d=tgt-(m.scale||1); if(Math.abs(d)>0.003){ m.scale=(m.scale||1)+d*0.18; moving=true; } }
     if(moving && !running) idleScope(); requestAnimationFrame(hoverTick); }
@@ -3065,7 +3112,16 @@ if (typeof module !== 'undefined') module.exports = SONO;
   resize(); idleScope();
   $('dancersIcon').src = $('dancersPic').textContent.trim(); $('chartIcon').src = chartCanvas().toDataURL();   // the picons
   showBuiltins(); showRecent();
-  if (cfg.source==='dancers') loadDancers(true); else loadChart(true);   // the Colour Chart, by default (User1, 7 xii 2026: "it is Soft, and True")
+  lastFilm = cfg.film && cfg.film.name ? cfg.film : null;
+  { const was = cfg.last || { kind: cfg.source==='dancers' ? 'dancers' : 'chart' }, mmss = t => { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
+    if (was.kind==='dancers') loadDancers(true); else loadChart(true);
+    const done = () => { booting = false; };
+    if (was.kind==='mine') { const r = recentList().find(r => r.name === was.name);
+      if (r) { const img = new Image(); img.onload = () => { const p = preparePicture(img, r.name); p.mine = true; made.set(r.name, p); usePic(p); done(); setStatus('Back in your picture, ' + r.name + ', as you left it. Press Play to begin; it starts soft.'); }; img.onerror = done; img.src = r.data; } else done(); }
+    else if (was.kind==='builtin') { setTimeout(() => { const b = Array.from(document.querySelectorAll('.builtinBtn')).find(b => b.dataset.name === was.name); if (b) b.click(); setTimeout(done, 400); }, 0); }
+    else if (was.kind==='film' && lastFilm) { done(); setTimeout(() => setStatus('You were last in your film, ' + lastFilm.name + ', at ' + mmss(lastFilm.at) + '. A page may not reopen a file from your disk by itself: Open Movie will bring it back to that frame.'), 300); }
+    else if (was.kind==='cam') { done(); setTimeout(() => setStatus('You were last at the camera. A page may not switch it on by itself: World-Cam will bring it back.'), 300); }
+    else done(); }   // the Colour Chart, by default (User1, 7 xii 2026: "it is Soft, and True")
   try { $('big').focus({ preventScroll:true }); } catch (e) {}   // the keyboard begins on Play: open, play
 })();
 </script>
