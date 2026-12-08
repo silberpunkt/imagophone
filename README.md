@@ -1,7 +1,5 @@
 # Imagophone
 
-*A radioscope for the ear.*
-
 **[Imagophone turns a picture into sound, so that a scene can be heard. One page, no install, no network.](https://silberpunkt.github.io/imagophone/)**
 
 Open it on the web at [silberpunkt.github.io/imagophone](https://silberpunkt.github.io/imagophone/), or open `imagophone.html`, and press Play. A beam turns round you like a radar's sweep, and what it points at sings. It was made blind-first: every control has a name, the Status at the foot is never silent, and the page can speak for itself.
@@ -32,7 +30,7 @@ A picture may be one of the eleven that come with the page, one of your own, the
 
 ```
 +------------------------------------------------------------------------------+
-| Imagophone  File Listen View Help   A radioscope    Day Dusk Night [::] [[]] |
+| Imagophone  File Listen View Help                   Day Dusk Night [::] [[]] |
 +------------------------------------------------------------------------------+
 | [ > Play [Hold] ]  [ Voice [Say Where] ]  Sweep Speed  Volume  Treble  Bass v|
 +------------------------------------------------------------------------------+
